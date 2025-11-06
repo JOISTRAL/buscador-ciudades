@@ -1,0 +1,193 @@
+:root {
+  --primary-color: #4caf50;
+  --secondary-color: #e8f5e9;
+  --error-color: #e53935;
+  --success-color: #43a047;
+  --info-color: #1e88e5;
+  --font-color: #333;
+  --bg-color: #f4f7fb;
+  --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  --border-radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #map {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Mapa de fondo */
+#map {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* Elementos UI flotantes sobre el mapa */
+.ui-overlay {
+  position: relative;
+  z-index: 10;
+  color: var(--font-color);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header flotante con buscador */
+header {
+  text-align: center;
+  padding: 20px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+  border-bottom-left-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+  max-width: 500px;
+  margin: 20px auto 0 auto;
+  animation: fadeIn 1s ease-in-out;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.search-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+input[type="text"] {
+  padding: 10px 16px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  width: 250px;
+  transition: all 0.3s ease-in-out;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px #c8e6c9;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #388e3c;
+}
+
+/* Mensajes de estado */
+.status {
+  margin-top: 15px;
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+.status.error {
+  color: var(--error-color);
+}
+
+.status.success {
+  color: var(--success-color);
+}
+
+.status.info {
+  color: var(--info-color);
+}
+
+/* Tarjeta flotante de info */
+.info-card {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  width: 90%;
+  max-width: 350px;
+  animation: fadeInUp 0.8s ease;
+}
+
+.info-card h2 {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.info-card p {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+.toggle-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 20;
+  background: rgba(76, 175, 80, 0.9);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s;
+}
+
+.toggle-button:hover {
+  background: rgba(56, 142, 60, 0.9);
+}
+
+.hidden-ui {
+  display: none;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+  input[type="text"] {
+    width: 90%;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .info-card {
+    bottom: 10px;
+    padding: 16px;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

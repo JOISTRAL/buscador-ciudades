@@ -1,0 +1,12 @@
+{
+  "name": "buscador-de-ciudades",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio estático (Buscador de ciudades) servido con NGINX en Docker",
+  "scripts": {
+    "docker:build": "docker build -t joistral/react-template:latest .",
+    "docker:run": "docker run --rm -p 8080:8080 joistral/react-template:latest",
+    "docker:tag:v1": "docker tag joistral/react-template:latest joistral/react-template:v1",
+    "docker:push": "docker push joistral/react-template:latest && docker push joistral/react-template:v1"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🌍 Buscador de Ciudades</title>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+  <button id="toggleUI" class="toggle-button ui-overlay">☰</button>
+
+  <!-- Mapa a pantalla completa -->
+  <div id="map"></div>
+
+  <!-- Controles (encabezado flotante) -->
+  <header id="uiContainer" class="ui-overlay">
+    <h1>🌍 Buscador de Ciudades</h1>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="Ej. London, Buenos Aires..."
+        autocomplete="off"
+      />
+      <button onclick="buscarCiudad()">Buscar</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </header>
+
+  <!-- Tarjeta con la información de la ciudad -->
+  <section id="infoCard" class="info-card ui-overlay">
+    <div id="info"></div>
+  </section>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Lógica de la app -->
+  <script src="script.js"></script>
+</body>
+</html>
